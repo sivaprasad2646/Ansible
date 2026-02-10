@@ -1,0 +1,8 @@
+---
+- hosts: localhost
+  become: True
+  tasks:
+    - name: shutdown ubuntu instances
+      ansible.builtin.command: /sbin/shutdown -h now
+
+    

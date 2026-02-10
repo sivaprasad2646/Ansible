@@ -1,0 +1,16 @@
+---
+- hosts: localhost
+  gather_facts: false
+
+  tasks:
+    - name: List all S3 buckets in my AWS Account
+      amazon.aws.s3_bucket_info:
+      register: result
+    - name: Print Listed S3 buckets
+      debug:
+        var: result
+    - name: Enable versioning on S3 bucket
+      amazon.aws.s3_bucket:
+        name: "{{ item.name }}"
+        versioning: yes
+      loop: "{{ result.buckets }}"
